@@ -1,1 +1,11 @@
-<!-- A placeholder to allow defining custom metadata -->
+{%- comment -%}
+  Show `image.title` from a post's front matter as the hover text of its header image.
+{%- endcomment -%}
+{%- if page.layout == 'post' and page.image.title -%}
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const img = document.querySelector('img.preview-img');
+      if (img) img.title = {{ page.image.title | jsonify }};
+    });
+  </script>
+{%- endif -%}

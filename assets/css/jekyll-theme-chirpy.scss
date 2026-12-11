@@ -1,10 +1,30 @@
 ---
 ---
 
-@import 'main
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+
+/* prettier-ignore */
+@use 'main
 {%- if jekyll.environment == 'production' -%}
   .bundle
 {%- endif -%}
 ';
 
 /* append your custom style below */
+
+/* Code blocks: tinted header bar, no "Apple-like" window dots */
+div[class^='language-'] .code-header {
+  background-color: var(--code-header-muted-color);
+
+  &::before {
+    width: 0;
+    margin-left: 0;
+    box-shadow: none;
+  }
+
+  span {
+    margin-left: 0;
+  }
+}
