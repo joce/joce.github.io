@@ -4,7 +4,7 @@
 {%- if page.layout == 'post' and page.image.title -%}
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      const img = document.querySelector('img.preview-img');
+      const img = document.querySelector('img.preview-img, .preview-img img');
       if (img) img.title = {{ page.image.title | jsonify }};
     });
   </script>
